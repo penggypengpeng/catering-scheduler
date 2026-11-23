@@ -1,9 +1,8 @@
-use axum::{
-    extract::State,
-    http::StatusCode,
-    routing::get,
-    Json, Router,
-};
+mod error;
+mod models;
+mod routes;
+
+use axum::{extract::State, http::StatusCode, routing::get, Json, Router};
 use serde::Serialize;
 use sqlx::{postgres::PgPoolOptions, PgPool};
 use std::env;
@@ -11,7 +10,7 @@ use tower_http::{cors::CorsLayer, trace::TraceLayer};
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 
 #[derive(Clone)]
-struct AppState {
+pub(crate) struct AppState {
     db: PgPool,
 }
 
@@ -58,8 +57,12 @@ async fn main() {
 
     let state = AppState { db };
 
+    let api_routes = Router::new()
+        .route("/health", get(health_check))
+        .merge(routes::api_router());
+
     let app = Router::new()
-        .route("/api/health", get(health_check))
+        .nest("/api", api_routes)
         .layer(TraceLayer::new_for_http())
         .layer(CorsLayer::permissive())
         .with_state(state);
