@@ -76,7 +76,7 @@ export function AppShell({ activeSection, onNavigate, children }: AppShellProps)
           }}
         >
           <Avatar
-            src="/lucilles-logo.jpg"
+            src="/lucilles-logo.png"
             alt="Lucille's Premium Catering"
             sx={{
               width: 52,
