@@ -261,7 +261,7 @@ function AvailabilityRowCard({ item }: { item: ResolvedEmployeeAvailability }) {
     <Box
       sx={{
         p: 2.5,
-        borderRadius: 3.5,
+        borderRadius: '14px',
         border: '1px solid',
         borderColor: 'divider',
         bgcolor: 'background.paper',

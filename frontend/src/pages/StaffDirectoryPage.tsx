@@ -430,7 +430,7 @@ function AvailabilityDrawer({
                   key={entry.entry_id}
                   sx={{
                     p: 2,
-                    borderRadius: 3,
+                    borderRadius: '14px',
                     border: '1px solid',
                     borderColor: 'divider',
                     display: 'flex',

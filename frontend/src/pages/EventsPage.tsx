@@ -256,7 +256,7 @@ function CreateEventDialog({ open, onClose }: { open: boolean; onClose: () => vo
               onChange={(val) => setStartsAt(val)}
             />
             <DateTimePicker
-              label="Ends At (Can cross midnight)"
+              label="Ends At"
               value={endsAt}
               minDateTime={startsAt ?? undefined}
               onChange={(val) => setEndsAt(val)}
@@ -378,7 +378,7 @@ function EventRosterDrawer({
             <Box
               sx={{
                 p: 2,
-                borderRadius: 3,
+                borderRadius: '14px',
                 bgcolor: 'warning.light',
                 display: 'flex',
                 alignItems: 'center',
@@ -418,7 +418,7 @@ function EventRosterDrawer({
                   key={member.assignment_id}
                   sx={{
                     p: 2,
-                    borderRadius: 3,
+                    borderRadius: '14px',
                     border: '1px solid',
                     borderColor: 'divider',
                     display: 'flex',
@@ -462,7 +462,7 @@ function EventRosterDrawer({
                     key={c.employee.employee_id}
                     sx={{
                       p: 2,
-                      borderRadius: 3,
+                      borderRadius: '14px',
                       border: '1px solid',
                       borderColor: isSameDayWarn ? 'warning.main' : 'divider',
                       bgcolor: isSameDayWarn ? '#FFFDF8' : 'background.paper',
