@@ -142,7 +142,7 @@ export function DailyAvailabilityPage() {
                     slotProps={{ textField: { size: 'medium', sx: { minWidth: 230 } } }}
                   />
                   <DateTimePicker
-                    label="Event Ends (Supports Overnight)"
+                    label="Event Ends"
                     value={endsAt}
                     onChange={(val) => setEndsAt(val)}
                     slotProps={{ textField: { size: 'medium', sx: { minWidth: 230 } } }}
