@@ -1,5 +1,5 @@
 # Stage 1: Build the Rust release binary
-FROM rust:1.85-slim-bookworm AS builder
+FROM rust:1-slim-bookworm AS builder
 WORKDIR /app
 
 # Install OpenSSL/pkg-config if needed by transitive crates
