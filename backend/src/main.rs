@@ -56,6 +56,8 @@ async fn main() {
         .await
         .expect("Failed to connect to PostgreSQL");
 
+    sqlx::migrate!("./migrations").run(&db).await.expect("Failed to run migrations");
+
     let state = AppState { db };
 
     let api_routes = Router::new()
