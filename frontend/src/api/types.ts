@@ -62,6 +62,7 @@ export interface CateringEvent {
   starts_at: string
   ends_at: string
   status: EventStatus
+  roster_count: number
   created_at: string
   updated_at: string
 }

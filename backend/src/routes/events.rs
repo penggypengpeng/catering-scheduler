@@ -91,7 +91,21 @@ async fn list_events(
 ) -> Result<Json<Vec<CateringEvent>>, AppError> {
     let events = sqlx::query_as::<_, CateringEvent>(
         r#"
-        SELECT event_id, title, client_name, venue, starts_at, ends_at, status, created_at, updated_at
+        SELECT 
+            event_id, 
+            title, 
+            client_name, 
+            venue, 
+            starts_at, 
+            ends_at, 
+            status,
+            (
+                SELECT COUNT(*)
+                FROM event_assignments ea
+                WHERE ea.event_id = catering_events.event_id AND ea.status = 'assigned'
+            ) AS roster_count,
+            created_at, 
+            updated_at
         FROM catering_events
         WHERE ($1::event_status IS NULL OR status = $1)
         ORDER BY starts_at ASC
@@ -123,7 +137,11 @@ async fn create_event(
         r#"
         INSERT INTO catering_events (title, client_name, venue, starts_at, ends_at, status)
         VALUES ($1, $2, $3, $4, $5, $6)
-        RETURNING event_id, title, client_name, venue, starts_at, ends_at, status, created_at, updated_at
+        RETURNING event_id, title, client_name, venue, starts_at, ends_at, status,             (
+                SELECT COUNT(*)
+                FROM event_assignments ea
+                WHERE ea.event_id = catering_events.event_id AND ea.status = 'assigned'
+            ) AS roster_count, created_at, updated_at
         "#,
     )
     .bind(payload.title.trim())
@@ -144,7 +162,11 @@ async fn get_event_detail(
 ) -> Result<Json<EventDetailResponse>, AppError> {
     let event = sqlx::query_as::<_, CateringEvent>(
         r#"
-        SELECT event_id, title, client_name, venue, starts_at, ends_at, status, created_at, updated_at
+        SELECT event_id, title, client_name, venue, starts_at, ends_at, status,             (
+                SELECT COUNT(*)
+                FROM event_assignments ea
+                WHERE ea.event_id = catering_events.event_id AND ea.status = 'assigned'
+            ) AS roster_count, created_at, updated_at
         FROM catering_events
         WHERE event_id = $1
         "#,
@@ -185,7 +207,11 @@ async fn assign_employee(
 ) -> Result<(StatusCode, Json<EventAssignment>), AppError> {
     let event = sqlx::query_as::<_, CateringEvent>(
         r#"
-        SELECT event_id, title, client_name, venue, starts_at, ends_at, status, created_at, updated_at
+        SELECT event_id, title, client_name, venue, starts_at, ends_at, status,            (
+                SELECT COUNT(*)
+                FROM event_assignments ea
+                WHERE ea.event_id = catering_events.event_id AND ea.status = 'assigned'
+            ) AS roster_count, created_at, updated_at
         FROM catering_events
         WHERE event_id = $1
         "#,
@@ -254,13 +280,12 @@ async fn remove_assignment(
     State(state): State<AppState>,
     Path((event_id, employee_id)): Path<(Uuid, Uuid)>,
 ) -> Result<StatusCode, AppError> {
-    let result = sqlx::query(
-        "DELETE FROM event_assignments WHERE event_id = $1 AND employee_id = $2",
-    )
-    .bind(event_id)
-    .bind(employee_id)
-    .execute(&state.db)
-    .await?;
+    let result =
+        sqlx::query("DELETE FROM event_assignments WHERE event_id = $1 AND employee_id = $2")
+            .bind(event_id)
+            .bind(employee_id)
+            .execute(&state.db)
+            .await?;
 
     if result.rows_affected() == 0 {
         return Err(AppError::NotFound("Assignment not found.".into()));
@@ -276,7 +301,11 @@ async fn update_event_status(
 ) -> Result<Json<CateringEvent>, AppError> {
     let event = sqlx::query_as::<_, CateringEvent>(
         r#"
-        SELECT event_id, title, client_name, venue, starts_at, ends_at, status, created_at, updated_at
+        SELECT event_id, title, client_name, venue, starts_at, ends_at, status,            (
+                SELECT COUNT(*)
+                FROM event_assignments ea
+                WHERE ea.event_id = catering_events.event_id AND ea.status = 'assigned'
+            ) AS roster_count, created_at, updated_at
         FROM catering_events
         WHERE event_id = $1
         "#,
@@ -329,7 +358,11 @@ async fn update_event_status(
         UPDATE catering_events
         SET status = $2, updated_at = NOW()
         WHERE event_id = $1
-        RETURNING event_id, title, client_name, venue, starts_at, ends_at, status, created_at, updated_at
+        RETURNING event_id, title, client_name, venue, starts_at, ends_at, status, (
+                SELECT COUNT(*)
+                FROM event_assignments ea
+                WHERE ea.event_id = catering_events.event_id AND ea.status = 'assigned'
+            ) AS roster_count, created_at, updated_at
         "#,
     )
     .bind(event_id)

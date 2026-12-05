@@ -30,6 +30,7 @@ pub struct CateringEvent {
     pub starts_at: NaiveDateTime,
     pub ends_at: NaiveDateTime,
     pub status: EventStatus,
+    pub roster_count: i64,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }

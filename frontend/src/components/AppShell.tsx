@@ -14,7 +14,7 @@ import GroupsIcon from '@mui/icons-material/Groups'
 
 export type NavSection = 'availability' | 'events' | 'employees'
 
-const DRAWER_WIDTH = 272
+const DRAWER_WIDTH = 256
 
 interface AppShellProps {
   activeSection: NavSection
@@ -23,24 +23,21 @@ interface AppShellProps {
 }
 
 export function AppShell({ activeSection, onNavigate, children }: AppShellProps) {
-  const navItems: { id: NavSection; label: string; subtitle: string; icon: React.ReactNode }[] = [
+  const navItems: { id: NavSection; label: string; icon: React.ReactNode }[] = [
     {
       id: 'availability',
       label: 'Daily Availability',
-      subtitle: 'Check free & on-call staff',
-      icon: <EventAvailableIcon />,
+      icon: <EventAvailableIcon fontSize="small" />,
     },
     {
       id: 'events',
       label: 'Catering Events',
-      subtitle: 'Bookings & event rosters',
-      icon: <CelebrationIcon />,
+      icon: <CelebrationIcon fontSize="small" />,
     },
     {
       id: 'employees',
       label: 'Staff Directory',
-      subtitle: 'Roles & opt-in/out logs',
-      icon: <GroupsIcon />,
+      icon: <GroupsIcon fontSize="small" />,
     },
   ]
 
@@ -63,14 +60,13 @@ export function AppShell({ activeSection, onNavigate, children }: AppShellProps)
           },
         }}
       >
-        {/* Brand Header */}
         <Box
           sx={{
             display: 'flex',
             alignItems: 'center',
-            gap: 1.75,
+            gap: 1.5,
             px: 1,
-            pb: 3,
+            pb: 2.5,
             mb: 2,
             borderBottom: '1px solid rgba(255, 255, 255, 0.14)',
           }}
@@ -79,9 +75,9 @@ export function AppShell({ activeSection, onNavigate, children }: AppShellProps)
             src="/lucilles-logo.png"
             alt="Lucille's Premium Catering"
             sx={{
-              width: 52,
-              height: 52,
-              border: '2px solid',
+              width: 46,
+              height: 46,
+              border: '1.5px solid',
               borderColor: 'secondary.light',
               bgcolor: '#0B2912',
             }}
@@ -91,8 +87,8 @@ export function AppShell({ activeSection, onNavigate, children }: AppShellProps)
               variant="h6"
               sx={{
                 fontFamily: '"Fraunces", Georgia, serif',
-                fontSize: '1.15rem',
-                lineHeight: 1.2,
+                fontSize: '1.1rem',
+                lineHeight: 1.15,
                 color: '#F7E7B4',
               }}
             >
@@ -100,15 +96,18 @@ export function AppShell({ activeSection, onNavigate, children }: AppShellProps)
             </Typography>
             <Typography
               variant="caption"
-              sx={{ color: 'rgba(255, 255, 255, 0.78)', letterSpacing: '0.04em' }}
+              sx={{
+                color: 'rgba(255, 255, 255, 0.72)',
+                letterSpacing: '0.06em',
+                fontSize: '0.68rem',
+              }}
             >
               PREMIUM CATERING
             </Typography>
           </Box>
         </Box>
 
-        {/* Navigation Links */}
-        <List sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+        <List sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
           {navItems.map((item) => {
             const selected = activeSection === item.id
             return (
@@ -117,13 +116,13 @@ export function AppShell({ activeSection, onNavigate, children }: AppShellProps)
                 selected={selected}
                 onClick={() => onNavigate(item.id)}
                 sx={{
-                  borderRadius: '12px',
-                  py: 1.4,
-                  px: 1.75,
-                  color: selected ? '#FFFFFF' : 'rgba(255, 255, 255, 0.78)',
+                  borderRadius: '10px',
+                  py: 1.2,
+                  px: 1.5,
+                  color: selected ? '#FFFFFF' : 'rgba(255, 255, 255, 0.76)',
                   bgcolor: selected ? 'rgba(182, 139, 34, 0.24)' : 'transparent',
                   border: selected
-                    ? '1px solid rgba(212, 175, 55, 0.5)'
+                    ? '1px solid rgba(212, 175, 55, 0.45)'
                     : '1px solid transparent',
                   '&:hover': {
                     bgcolor: selected
@@ -137,21 +136,17 @@ export function AppShell({ activeSection, onNavigate, children }: AppShellProps)
               >
                 <ListItemIcon
                   sx={{
-                    minWidth: 38,
-                    color: selected ? 'secondary.light' : 'rgba(255, 255, 255, 0.72)',
+                    minWidth: 34,
+                    color: selected ? 'secondary.light' : 'rgba(255, 255, 255, 0.68)',
                   }}
                 >
                   {item.icon}
                 </ListItemIcon>
                 <ListItemText
                   primary={item.label}
-                  secondary={item.subtitle}
                   slotProps={{
                     primary: {
-                      sx: { fontWeight: 600, fontSize: '0.95rem' },
-                    },
-                    secondary: {
-                      sx: { fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.65)' },
+                      sx: { fontWeight: selected ? 600 : 500, fontSize: '0.92rem' },
                     },
                   }}
                 />
@@ -161,13 +156,12 @@ export function AppShell({ activeSection, onNavigate, children }: AppShellProps)
         </List>
       </Drawer>
 
-      {/* Main Content Area */}
       <Box
         component="main"
         sx={{
           flexGrow: 1,
           minWidth: 0,
-          py: { xs: 3, md: 5 },
+          py: { xs: 3, md: 4.5 },
           px: { xs: 3, md: 5, xl: 7 },
         }}
       >
